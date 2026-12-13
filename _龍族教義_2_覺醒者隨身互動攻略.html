@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0D0B09" />
+  <title>《龍族教義 2》覺醒者隨身互動攻略</title>
+  <style>
+    :root {
+      --bg-base: #0C0A08;
+      --bg-panel: #16130F;
+      --bg-card: #1C1812;
+      --bg-card-hover: #241F17;
+      --gold-soft: #C9A663;
+      --gold-bright: #EAD29B;
+      --gold-deep: #7B5F2E;
+      --crimson: #D96459;
+      --crimson-bg: rgba(217, 100, 89, 0.14);
+      --emerald: #5EC28E;
+      --emerald-bg: rgba(94, 194, 142, 0.14);
+      --amber: #E5A94C;
+      --amber-bg: rgba(229, 169, 76, 0.14);
+      --sky: #6BB4F2;
+      --sky-bg: rgba(107, 180, 242, 0.14);
+      --violet: #C58AF9;
+      --violet-bg: rgba(197, 138, 249, 0.14);
+      --text-main: #F5EFE4;
+      --text-sub: #B8AA93;
+      --text-muted: #7F7360;
+      --border: rgba(209, 175, 110, 0.2);
+      --border-strong: rgba(234, 210, 155, 0.45);
+      --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 90% 40% at 50% 0%, rgba(176, 126, 52, 0.16), transparent 68%),
+        radial-gradient(ellipse 60% 30% at 85% 15%, rgba(138, 42, 34, 0.1), transparent 65%),
+        linear-gradient(180deg, #14100C 0%, #0C0A08 55%, #080706 100%);
+      padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 24px;
+    }
+
+    /* Header */
+    .hero-header {
+      background: linear-gradient(155deg, rgba(36, 29, 20, 0.92), rgba(18, 15, 11, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 238, 196, 0.16);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 55%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      opacity: 0.7;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      font-size: 10.5px;
+      letter-spacing: 0.28em;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      margin: 0 0 4px;
+      font-weight: 700;
+    }
+
+    .title {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 5.2vw, 29px);
+      font-weight: 700;
+      margin: 0;
+      background: linear-gradient(180deg, #FFF7E8 0%, #DFC389 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.05em;
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .crest-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 25%, #3A2C1B, #16110C);
+      border: 1px solid rgba(234, 210, 155, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(201, 166, 99, 0.2);
+    }
+
+    /* Overall Progress Bar */
+    .progress-bar-wrap {
+      margin-bottom: 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .progress-pct {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      border: 1px solid rgba(234, 210, 155, 0.14);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #A9823C, #EAD29B);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: rgba(14, 11, 8, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .kpi-val {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: #FFF7E8;
+    }
+
+    .kpi-lbl {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    /* Search Bar */
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(20, 16, 12, 0.92);
+      color: var(--text-main);
+      padding: 0 38px 0 38px;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold-bright);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 4px;
+      display: none;
+    }
+
+    .search-clear.show {
+      display: block;
+    }
+
+    /* Desktop Top Tabs + Mobile Sticky Bottom Nav */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(22, 18, 13, 0.85);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #EAD29B 0%, #BF964B 100%);
+      border-color: #F4E2B6;
+      color: #1A1208;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(201, 166, 99, 0.28);
+    }
+
+    .mobile-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(15, 12, 9, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    @media (min-width: 720px) {
+      .mobile-nav {
+        display: none;
+      }
+      body {
+        padding-bottom: 36px;
+      }
+    }
+
+    .mnav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .mnav-btn.active {
+      color: var(--gold-bright);
+      background: rgba(234, 210, 155, 0.1);
+    }
+
+    /* Section Views */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeUp 0.22s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Filter Pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      height: 31px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(22, 18, 13, 0.8);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill.active {
+      background: rgba(234, 210, 155, 0.2);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    /* Callout Banners */
+    .alert-banner {
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(217, 100, 89, 0.42);
+      background: linear-gradient(145deg, rgba(84, 28, 24, 0.48), rgba(28, 16, 14, 0.88));
+    }
+
+    .alert-banner.gold {
+      border-color: rgba(234, 210, 155, 0.38);
+      background: linear-gradient(145deg, rgba(64, 49, 27, 0.55), rgba(22, 18, 13, 0.9));
+    }
+
+    .alert-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFD5CE;
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .alert-banner.gold .alert-title {
+      color: var(--gold-bright);
+    }
+
+    .alert-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Phase Group */
+    .phase-block {
+      margin-bottom: 20px;
+    }
+
+    .phase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(209, 175, 110, 0.18);
+    }
+
+    .phase-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin: 0;
+    }
+
+    .phase-count {
+      font-size: 12px;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    /* Checklist Cards */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quest-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+      cursor: pointer;
+    }
+
+    .quest-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .quest-card.done {
+      border-color: rgba(94, 194, 142, 0.35);
+      background: rgba(22, 28, 22, 0.72);
+    }
+
+    .quest-card.expanded {
+      border-color: rgba(234, 210, 155, 0.42);
+    }
+
+    .quest-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .chk-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.8px solid var(--gold-soft);
+      background: rgba(12, 10, 8, 0.8);
+      color: #13100B;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      margin-top: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .chk-btn.checked {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #091710;
+    }
+
+    .quest-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .quest-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .quest-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .quest-card.done .quest-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .tag.urgent { background: var(--crimson-bg); color: #F5A39B; border: 1px solid rgba(217, 100, 89, 0.35); }
+    .tag.meister { background: var(--amber-bg); color: #F7CA7A; border: 1px solid rgba(229, 169, 76, 0.35); }
+    .tag.secret { background: var(--violet-bg); color: #DEC0FD; border: 1px solid rgba(197, 138, 249, 0.35); }
+    .tag.region { background: rgba(255, 255, 255, 0.06); color: var(--text-sub); border: 1px solid rgba(255, 255, 255, 0.1); }
+    .tag.ok { background: var(--emerald-bg); color: #8DE0B4; border: 1px solid rgba(94, 194, 142, 0.35); }
+    .tag.sky { background: var(--sky-bg); color: #9ED0FA; border: 1px solid rgba(107, 180, 242, 0.35); }
+
+    .quest-summary {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .expand-btn {
+      background: none;
+      border: none;
+      color: var(--gold-soft);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 0 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .quest-detail {
+      display: none;
+      margin-top: 11px;
+      padding: 12px 13px;
+      border-radius: 11px;
+      background: rgba(10, 8, 6, 0.82);
+      border: 1px solid rgba(209, 175, 110, 0.18);
+      border-left: 3px solid var(--gold-soft);
+      font-size: 12.5px;
+      color: #E3D9C7;
+      line-height: 1.65;
+    }
+
+    .quest-detail.open {
+      display: block;
+      animation: fadeUp 0.18s ease;
+    }
+
+    .walk-block {
+      margin-bottom: 10px;
+    }
+
+    .walk-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .walk-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .walk-steps {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .walk-steps li {
+      padding-left: 2px;
+    }
+
+    .walk-warn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(217, 100, 89, 0.13);
+      border: 1px solid rgba(217, 100, 89, 0.34);
+      color: #FBD3CE;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .walk-reward {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(229, 169, 76, 0.11);
+      border: 1px solid rgba(229, 169, 76, 0.28);
+      color: #F7DFA8;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .toolbar-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    /* Vocation Grid */
+    .vocation-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .vocation-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .voc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .voc-card.featured {
+      border-color: var(--gold-bright);
+      background: linear-gradient(160deg, rgba(44, 34, 21, 0.9), rgba(20, 16, 12, 0.96));
+    }
+
+    .voc-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .voc-name {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFF7E8;
+      margin: 0;
+    }
+
+    .voc-en {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .voc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .voc-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .meister-box {
+      border-radius: 11px;
+      padding: 10px 11px;
+      background: rgba(11, 9, 7, 0.72);
+      border: 1px solid rgba(209, 175, 110, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .meister-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .meister-info {
+      flex: 1;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #DFD5C3;
+    }
+
+    .meister-info strong {
+      color: var(--gold-bright);
+      font-size: 12.5px;
+    }
+
+    .voc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(209, 175, 110, 0.14);
+    }
+
+    .toggle-pill {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(14, 11, 8, 0.8);
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-pill.active {
+      background: var(--emerald-bg);
+      border-color: var(--emerald);
+      color: #8DE0B4;
+    }
+
+    /* Sphinx Section */
+    .sphinx-calc {
+      border-radius: 15px;
+      padding: 14px 16px;
+      background: linear-gradient(145deg, rgba(48, 35, 58, 0.42), rgba(22, 17, 13, 0.94));
+      border: 1px solid rgba(197, 138, 249, 0.35);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sphinx-calc-num {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: #E8C7FF;
+      line-height: 1;
+    }
+
+    /* Party Builder */
+    .party-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .party-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .party-slot {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .party-slot.arisen {
+      border-color: var(--gold-bright);
+    }
+
+    .slot-role {
+      font-size: 11px;
+      color: var(--gold-soft);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .slot-select {
+      width: 100%;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #100D0A;
+      color: var(--text-main);
+      padding: 0 8px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .slot-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .synergy-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+    }
+
+    .meter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      font-size: 12.5px;
+    }
+
+    .meter-label {
+      width: 82px;
+      color: var(--text-sub);
+      flex-shrink: 0;
+    }
+
+    .meter-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #B9924A, #EAD29B);
+      transition: width 0.3s ease;
+    }
+
+    .meter-score {
+      width: 34px;
+      text-align: right;
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* Notes & Seeker's Token Tracker */
+    .note-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .note-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin: 0 0 8px;
+    }
+
+    .token-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .token-num {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      color: #FFF7E8;
+      min-width: 72px;
+      text-align: center;
+    }
+
+    .btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: rgba(42, 33, 21, 0.85);
+      color: var(--gold-bright);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: rgba(66, 51, 31, 0.92);
+    }
+
+    .btn.danger {
+      color: #F5A39B;
+      border-color: rgba(217, 100, 89, 0.4);
+      background: rgba(94, 28, 24, 0.35);
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0F0C09;
+      color: var(--text-main);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--gold-bright);
+    }
+
+    .form-textarea {
+      min-height: 95px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .confirm-bar {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(120, 32, 28, 0.28);
+      border: 1px solid rgba(217, 100, 89, 0.45);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .confirm-bar.open {
+      display: flex;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(22, 18, 12, 0.95);
+      border: 1px solid var(--border-strong);
+      color: #FFF7E8;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Dashboard -->
+    <header class="hero-header">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">DRAGON'S DOGMA 2 · 繁中版全攻略</p>
+          <h1 class="title">覺醒者隨身指南</h1>
+          <p class="subtitle">防漏支線 · 全職業大師技能 · 史芬克斯十題 · 隨從配隊模擬</p>
+        </div>
+        <div class="crest-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EAD29B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 6v6c0 5.5 3.4 9.6 8 11 4.6-1.4 8-5.5 8-11V6l-8-4z"></path>
+            <path d="M12 7v10"></path>
+            <path d="M8.5 11.5L12 8l3.5 3.5"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-meta">
+          <span>全要素完成度</span>
+          <span class="progress-pct" id="overallPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallFill"></div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card" data-jump-tab="quests" role="button" tabindex="0">
+          <div class="kpi-val" id="kpiQuests">0/0</div>
+          <div class="kpi-lbl">防漏任務進度</div>
+        </div>
+        <div class="kpi-card" data-jump-tab="vocations" role="button" tabindex="0">
+          <div class="kpi-val" id="kpiVocations">0/10</div>
+          <div class="kpi-lbl">職業解鎖</div>
+        </div>
+        <div class="kpi-card" data-jump-tab="vocations" role="button" tabindex="0">
+          <div class="kpi-val" id="kpiMeisters">0/12</div>
+          <div class="kpi-lbl">大師技能</div>
+        </div>
+        <div class="kpi-card" data-jump-tab="sphinx" role="button" tabindex="0">
+          <div class="kpi-val" id="kpiSphinx">0/10</div>
+          <div class="kpi-lbl">史芬克斯謎題</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Global Search -->
+    <div class="search-box">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="globalSearch" class="search-input" placeholder="搜尋任務、NPC、魔導書、職業、大師技能或謎題..." />
+      <button type="button" id="btnClearSearch" class="search-clear" aria-label="清除搜尋">&times;</button>
+    </div>
+
+    <!-- Desktop Tabs -->
+    <nav class="nav-tabs" id="desktopTabs" aria-label="攻略分頁">
+      <button type="button" class="tab-btn active" data-tab="quests">防漏進度</button>
+      <button type="button" class="tab-btn" data-tab="vocations">職業與大師技</button>
+      <button type="button" class="tab-btn" data-tab="sphinx">史芬克斯十題</button>
+      <button type="button" class="tab-btn" data-tab="party">隊伍配置模擬</button>
+      <button type="button" class="tab-btn" data-tab="notes">探求之證與備份</button>
+    </nav>
+
+    <!-- TAB 1: QUESTS -->
+    <section class="tab-panel active" id="panel-quests">
+      <div class="alert-banner">
+        <p class="alert-title">重要進度分歧點：推進主線「欺瞞的祝宴」前先清完王城支線</p>
+        <p class="alert-desc">在菲倫瓦思與貝恩德推進「欺瞞的祝宴」後，部分前期支線（如烏爾里克／梅爾威相關與特定王城事件）會鎖定或消失；建議先解完第一階段清單與魔劍士解鎖再赴宴。</p>
+      </div>
+
+      <div class="toolbar-inline">
+        <div class="pill-row" id="questFilterRow" style="margin-bottom:0;">
+          <button type="button" class="pill active" data-qfilter="all">全部階段</button>
+          <button type="button" class="pill" data-qfilter="undone">只看未完成</button>
+          <button type="button" class="pill" data-qfilter="urgent">限時／必解防漏</button>
+          <button type="button" class="pill" data-qfilter="phase1">前期：菲倫瓦思</button>
+          <button type="button" class="pill" data-qfilter="phase2">中期：巴克巴塔爾</button>
+          <button type="button" class="pill" data-qfilter="phase3">真結局：無神佑世界</button>
+        </div>
+        <button type="button" class="pill" id="btnToggleAllQuests">展開全部流程 ▾</button>
+      </div>
+
+      <div id="questsContainer"></div>
+    </section>
+
+    <!-- TAB 2: VOCATIONS & MEISTERS -->
+    <section class="tab-panel" id="panel-vocations">
+      <div class="alert-banner gold">
+        <p class="alert-title">魔劍士實戰推薦配招（西格爾特流派）</p>
+        <p class="alert-desc"><strong>主動技：</strong>防彈神衣（全隊無敵護盾）＋ 飛龍突刺（位移追擊）＋ 狂亂之噬（大師技核心輸出）＋ 奪取耐力（永續循環）。<br /><strong>推薦被動：</strong>迅步（魔劍士，減少奔跑耗耐）、猛擊（盜賊，提物攻）、陰陽（魔劍士，日物攻／夜魔攻）。</p>
+      </div>
+
+      <div class="pill-row" id="vocFilterRow">
+        <button type="button" class="pill active" data-vfilter="all">全職業 10</button>
+        <button type="button" class="pill" data-vfilter="基本">基本 4</button>
+        <button type="button" class="pill" data-vfilter="進階">進階 2</button>
+        <button type="button" class="pill" data-vfilter="混合">覺醒者混合 3</button>
+        <button type="button" class="pill" data-vfilter="終極">終極 1</button>
+      </div>
+
+      <div class="vocation-grid" id="vocationGrid"></div>
+    </section>
+
+    <!-- TAB 3: SPHINX -->
+    <section class="tab-panel" id="panel-sphinx">
+      <div class="alert-banner gold">
+        <p class="alert-title">挑戰史芬克斯前 5 項必備準備</p>
+        <p class="alert-desc">1. 帶至少 6 顆剎那飛石與 1 顆歸途基石（放神殿台階前）。 2. 到異界石先雇一隻 Capcom 官方 <strong>SphinxParent / SphinxMother / SphinxFather</strong> 隨從。 3. 回想第一顆「探求之證」撿取地點。 4. 出發前先在旅館睡覺建立備份點。 5. 答完山岳神殿第 5 題後先別開寶箱，直接爬到她背上飛往邊境神殿。</p>
+      </div>
+
+      <div class="sphinx-calc">
+        <div>
+          <div style="font-size:13.5px; font-weight:700; color:#E8C7FF; margin-bottom:3px;">「追憶之謎」即時題數計數器</div>
+          <div style="font-size:12px; color:var(--text-sub);">勾選已完成謎題後，這裡會自動算出你該搬幾座雕像給史芬克斯（不含追憶本身）。</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="sphinx-calc-num" id="sphinxStatueCount">0 座</div>
+          <div style="font-size:11px; color:var(--text-muted);">已解題數</div>
+        </div>
+      </div>
+
+      <div id="sphinxContainer"></div>
+    </section>
+
+    <!-- TAB 4: PARTY BUILDER -->
+    <section class="tab-panel" id="panel-party">
+      <div class="alert-banner gold">
+        <p class="alert-title">隨從隊伍相性模擬器</p>
+        <p class="alert-desc">混合職業（魔劍士、魔弓手、幻術師）與復甦者僅限覺醒者使用，隨從只能選基本與進階 6 職業。已預設載入你目前的「魔劍士＋法師主隨從＋戰士＋巫師」陣容，可隨時調整測試覆蓋率。</p>
+      </div>
+
+      <div class="party-grid" id="partyGrid"></div>
+      <div class="synergy-panel" id="synergyPanel"></div>
+    </section>
+
+    <!-- TAB 5: NOTES & BACKUP -->
+    <section class="tab-panel" id="panel-notes">
+      <div class="note-card">
+        <h2 class="note-title">探求之證收集進度（目標：15 顆昂然戒指 / 80 顆收藏家獎盃）</h2>
+        <div class="token-controls">
+          <button type="button" class="btn" id="btnTokenMinus5">-5</button>
+          <button type="button" class="btn" id="btnTokenMinus1">-1</button>
+          <div class="token-num" id="tokenCountDisplay">0</div>
+          <button type="button" class="btn" id="btnTokenPlus1">+1</button>
+          <button type="button" class="btn" id="btnTokenPlus5">+5</button>
+          <span id="tokenMilestoneText" style="font-size:12px; color:var(--text-sub);"></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="tokenBarFill"></div>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <h2 class="note-title">第一顆「探求之證」撿取地點備忘（史芬克斯「回味之謎」關鍵）</h2>
+        <input type="text" id="firstTokenNote" class="form-input" placeholder="例如：梅爾威往王城途中的巨石上／國境營地後方高台..." />
+      </div>
+
+      <div class="note-card">
+        <h2 class="note-title">個人冒險筆記（NPC 好感、魔導書位置、支線紀錄）</h2>
+        <textarea id="adventureNote" class="form-textarea" placeholder="記下還沒領的大師技、想送禮的 NPC 或巴克巴塔爾待辦事項..."></textarea>
+      </div>
+
+      <div class="note-card">
+        <h2 class="note-title">進度備份與還原（本機離線儲存）</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn" id="btnExport">匯出 JSON 進度檔</button>
+          <button type="button" class="btn" id="btnImport">匯入 JSON 還原</button>
+          <button type="button" class="btn danger" id="btnAskReset">重設所有勾選</button>
+        </div>
+        <input type="file" accept="application/json,.json" id="importInput" class="hidden-input" />
+        <div class="confirm-bar" id="resetConfirm">
+          <span>確定要清空所有勾選進度與筆記嗎？</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn" id="btnCancelReset">取消</button>
+            <button type="button" class="btn danger" id="btnConfirmReset">確認重設</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="手機導覽列">
+    <button type="button" class="mnav-btn active" data-tab="quests">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>防漏</span>
+    </button>
+    <button type="button" class="mnav-btn" data-tab="vocations">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L4 6v6c0 5.5 3.4 9.6 8 11 4.6-1.4 8-5.5 8-11V6l-8-4z"/></svg>
+      <span>職業</span>
+    </button>
+    <button type="button" class="mnav-btn" data-tab="sphinx">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>謎題</span>
+    </button>
+    <button type="button" class="mnav-btn" data-tab="party">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>配隊</span>
+    </button>
+    <button type="button" class="mnav-btn" data-tab="notes">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>備忘</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'dd2_arisen_guide_v1';
+
+      const QUEST_DATA = [
+        // Phase 1
+        {
+          id: 'q-melve-dragon',
+          phase: 'phase1',
+          phaseLabel: '第一階段：梅爾威 ～ 菲倫瓦思（「欺瞞的祝宴」前必解）',
+          name: '災難降臨（梅爾威巨龍襲擊 → 解鎖魔劍士）',
+          region: '梅爾威',
+          tags: ['urgent', 'meister'],
+          tagLabels: ['必解防漏', '解鎖魔劍士'],
+          summary: '完成貝恩德任一前期主線後返回梅爾威觸發，擊退飛龍後立刻與西格爾特對話解鎖「魔劍士」。',
+          trigger: '完成菲倫瓦思貝恩德「魔物討伐／法務官與文明的利器／騷亂之村」任一主線後，返回梅爾威進村自動觸發。',
+          steps: [
+            '進入梅爾威後直接與來襲的巨龍（泡泡龍）開戰，攻擊牠身上的膿包或拖到一定血量牠就會飛走。',
+            '若當下火力足夠直接將巨龍擊殺，可額外掉落雙星劍，且戰後直接提前拿到大師技能。',
+            '戰鬥結束後「立刻」找旁邊拿魔雙劍的 NPC「西格爾特」，把所有對話選項問完即可解鎖「魔劍士」職業。',
+            '接著在村內找烏爾里克觸發劇情，再找倫納特打聽消息。',
+            '前往哈波村找到烏爾里克對話，最後回梅爾威向倫納特回報即完成本段。'
+          ],
+          reward: '解鎖「魔劍士」職業；若當場擊殺巨龍可提前拿到大師技能《狂亂之噬》。',
+          warning: '若沒與西格爾特講完所有選項就離開，請後續直接去哈波村海邊小屋找他補對話；務必在「欺瞞的祝宴」前解完梅爾威線。'
+        },
+        {
+          id: 'q-guild-weapons',
+          phase: 'phase1',
+          phaseLabel: '第一階段：梅爾威 ～ 菲倫瓦思（「欺瞞的祝宴」前必解）',
+          name: '被封閉的鑽研（解鎖鬥士＆巫師）',
+          region: '菲倫瓦思',
+          tags: ['meister'],
+          tagLabels: ['解鎖進階職'],
+          summary: '王城武器店前接取，前往特雷佛礦山取回雙手劍與大杖，建議與貝恩德魔物討伐主線順路一起解。',
+          trigger: '菲倫瓦思武器店門口與 NPC 對話後，轉往王城職業公會接取。',
+          steps: [
+            '先在王城酒館晚上找貝恩德接「魔物討伐」（含特雷佛礦山哥布林），兩者地點重疊可一次解完。',
+            '進入特雷佛礦山清掉哥布林，搜尋礦坑內的寶箱取出「雙手劍」與「大杖」。',
+            '回到菲倫瓦思職業公會繳交雙手劍與大杖（若身上已有同類武器也可直接繳交）。'
+          ],
+          reward: '同時解鎖進階職業「鬥士（Warrior）」與「巫師（Sorcerer）」。',
+          warning: '繁中版「戰士」是 Fighter、「鬥士」才是拿大劍的 Warrior，轉職時別看錯名稱。'
+        },
+        {
+          id: 'q-nameless-village',
+          phase: 'phase1',
+          phaseLabel: '第一階段：梅爾威 ～ 菲倫瓦思（「欺瞞的祝宴」前必解）',
+          name: '騷亂之村（無名村 → 盜賊雙大師技能）',
+          region: '無名村',
+          tags: ['meister', 'secret'],
+          tagLabels: ['大師技能×2', '隱藏洞窟'],
+          summary: '貝恩德主線導引前往無名村，山上領主府邸拿《絕火超炎刃》，府邸右側洞窟跑酷到底拿《無我境界》。',
+          trigger: '完成貝恩德三個前期主線後，晚上在王城酒館接取主線「騷亂之村」。',
+          steps: [
+            '抵達無名村，先在村內達拉家桌上調查取得「折起來的信」。',
+            '沿山坡走到村莊最高處的「古舊的領主府邸」，與假團長「弗勞德」對話，直接取得第一本盜賊大師技《絕火超炎刃》。',
+            '走出府邸後與搭話的女性及旁邊房屋小女孩交談，到旅館睡到晚上並保持距離跟蹤三名村民上山（或直接往府邸右側尋找入口）。',
+            '從領主府邸右側的大洞跳下進入地下試煉通道，抓準翹翹板時機跳躍跑酷至最深處。',
+            '與真正的盜賊大師「斯雷爾」對話收下「達拉的通緝令」，同時取得最強神技《無我境界》，回王城向貝恩德回報。'
+          ],
+          reward: '盜賊雙大師技能：《絕火超炎刃》＋《無我境界》（自動閃避幾乎所有攻擊）。',
+          warning: '很多人拿完弗勞德的《絕火超炎刃》就以為結束了，千萬記得去府邸右側洞口往下跳拿《無我境界》！'
+        },
+        {
+          id: 'q-elf-village',
+          phase: 'phase1',
+          phaseLabel: '第一階段：梅爾威 ～ 菲倫瓦思（「欺瞞的祝宴」前必解）',
+          name: '精靈青年格林德爾線（聖樹之村 → 弓箭手大師技）',
+          region: '菲倫瓦思 → 聖樹之村',
+          tags: ['meister'],
+          tagLabels: ['大師技能'],
+          summary: '王城武器店前送弓給格林德爾，依序完成射箭試煉與祖靈長眠地救妹妹，找村長塔埃森拿《鬼神箭》。',
+          trigger: '菲倫瓦思武器店前與精靈青年「格林德爾」對話（需自備一把人類製的弓送他）。',
+          steps: [
+            '在武器店買一把普通人類弓送給格林德爾，並切為弓箭手陪他前往遺跡示範射擊標靶。',
+            '後續在武器店前再次遇到格林德爾，接取前往「聖樹之村」的邀請任務。',
+            '抵達聖樹之村後跟著格林德爾見村長「塔埃森」，得知妹妹杜蘭被擄走。',
+            '前往「祖靈長眠地」擊敗洞窟內的食人魔，將杜蘭護送回出口並返回聖樹之村。',
+            '與格林德爾及村長塔埃森對話完成任務，即可領取《鬼神箭》。'
+          ],
+          reward: '弓箭手大師技能《鬼神箭》、歸途基石（後續「於古綠之森」淨化精靈樹支線也會開啟）。',
+          warning: '強烈建議雇用一位帶有「精靈語翻譯」專長的支援隨從，進聖樹之村才能看懂所有精靈對話與商店。'
+        },
+        {
+          id: 'q-tomes-trick',
+          phase: 'phase1',
+          phaseLabel: '第一階段：梅爾威 ～ 菲倫瓦思（「欺瞞的祝宴」前必解）',
+          name: '五本魔導書「三假三真」雙吃（巫師雙大師技＋法師大師技）',
+          region: '關口旅宿之鎮 ／ 艾妮的家',
+          tags: ['urgent', 'meister'],
+          tagLabels: ['超容易踩坑', '大師技能×3'],
+          summary: '米爾汀（龍捲風）收 3 本「贗品」就行，朵莉夏（流星火雨＋神之鼓舞）必須給 3 本「真品」！',
+          trigger: '穿「謁見套裝」到關口旅宿之鎮找米爾汀接「魔法師的信念」；到梅爾威北方艾妮的家找朵莉夏接「追尋夢想」。',
+          steps: [
+            '先收集其中最容易拿的 3 本「真品」魔導書：① 基書《光明降臨》（從米爾汀宅邸右側石牆跳上二樓陽台進房拿）；② 庇書《霹靂炸盾》（梅爾威村口行商人達德利 5,000G 買）；③ 棄書《聳立吧，大地》（王城監獄或貧民區地下書庫找法務官領取）。',
+            '備用另外兩本位置：忌書《亡國喪鐘》（古戰場遺跡鎮魂鐘旁／瀑布洞窟 2F）、掏書《怒吼吧，暴雪》（瀑布洞窟 2F／無名村交換）。',
+            '把拿到的 3 本「真品」全拿去關口旅宿之鎮的「逸品店」各複製 1 本贗品。',
+            '穿上謁見套裝把 3 本「贗品」交給米爾汀 → 直接入手巫師大師技《龍捲風》。',
+            '前往梅爾威最北方「艾妮的家」，等奶奶艾妮出門（若在家可直接把奶奶抱出家門外），進去把 3 本「真品」交給小女孩朵莉夏。',
+            '回營地睡一晚再回去觸發朵莉夏法術暴走劇情，等她丟完法術力竭時用「跳＋抓取」壓制她。',
+            '隔天再回去對話：朵莉夏給巫師大師技《流星火雨》，奶奶艾妮給法師大師技《神之鼓舞》！'
+          ],
+          reward: '一口氣拿滿 3 個大師技能：《龍捲風》、《流星火雨》、《神之鼓舞》。',
+          warning: '千萬別把真品先交給米爾汀！米爾汀不會驗貨、收贗品就會給龍捲風；朵莉夏若收到贗品會導致任務失敗拿不到流星火雨。'
+        },
+        {
+          id: 'q-shadow-arisen',
+          phase: 'phase1',
+          phaseLabel: '第一階段：梅爾威 ～ 菲倫瓦思（「欺瞞的祝宴」前必解）',
+          name: '逼近覺醒者的黑影（抓跟蹤密探 → 拿人類通用通行證）',
+          region: '菲倫瓦思商業區',
+          tags: ['urgent'],
+          tagLabels: ['影響過關口'],
+          summary: '商業區逛街被隨從提醒遭跟蹤時，回頭抓人交給貝恩德，後續會多拿到人類可直接通關的國境通行證。',
+          trigger: '完成貝恩德任一前期主線後，在菲倫瓦思商業區街道行走時隨從會出聲提醒有人跟蹤。',
+          steps: [
+            '聽到隨從提醒被監視後，回頭觀察：你一加速跑就會跟著跑的人就是密探。',
+            '衝上去按抓取將他制伏，對話選擇「抓他入獄」。',
+            '此時進入戰鬥，別急著殺死他（或拖一小段時間等貝恩德趕來直接逮捕）。',
+            '過幾天晚上到酒館找貝恩德打聽後續審訊情報即完成。'
+          ],
+          reward: '推進主線前往巴克巴塔爾時，貝恩德會給你高級「國境關口通行證」（不必再偽裝獸人）。',
+          warning: '若沒解這支線，之後貝恩德只會給「獸人用通行證」，人類角色過關口會被攔下。'
+        },
+        {
+          id: 'q-couple-dullahan',
+          phase: 'phase1',
+          phaseLabel: '第一階段：梅爾威 ～ 菲倫瓦思（「欺瞞的祝宴」前必解）',
+          name: '夫妻情誼（限時 5 日拯救國境團長葛雷格爾）',
+          region: '菲倫瓦思富裕區',
+          tags: ['urgent'],
+          tagLabels: ['限時 5 天'],
+          summary: '接取後須在 5 天內趕往迷霧濕地救出被無頭騎士圍攻的葛雷格爾，獎勵包含歸途基石。',
+          trigger: '菲倫瓦思富裕區國境監視團長家找葛雷格爾打聽，隔日在湯森宅邸旁噴水池找奧斯瓦爾德，再回去找妻子瑪爾姬特接取。',
+          steps: [
+            '與瑪爾姬特告知魯道夫的陰謀並接下任務後，5 天計時立刻開始，建議直接出發。',
+            '趕往迷霧濕地任務點，會看到葛雷格爾正被強敵「無頭騎士」圍攻。',
+            '解法 A（正面打）：撐到黎明前擊退或擊殺無頭騎士；解法 B（逃課救人）：直接把團長扛在肩上脫離戰場。',
+            '確認葛雷格爾生還後，返回菲倫瓦思國境團長家向瑪爾姬特回報。'
+          ],
+          reward: '金幣與裝備獎勵，且葛雷格爾存活可避免後續停屍間跑腿。',
+          warning: '此為嚴格限時任務（5 日），接取後請勿連續在旅館睡覺。'
+        },
+        {
+          id: 'q-saint-slums',
+          phase: 'phase1',
+          phaseLabel: '第一階段：梅爾威 ～ 菲倫瓦思（「欺瞞的祝宴」前必解）',
+          name: '貧民區的聖女（完整 8 步流程＋隱藏救病患後續）',
+          region: '菲倫瓦思貧民區',
+          tags: ['urgent', 'secret'],
+          tagLabels: ['限時收尾', '隱藏後續'],
+          summary: '潛入救護之家地下室取得治療紀錄與不明口服藥，交給關口醫師雷德克里夫檢驗並舉發修女艾蓮娜。',
+          trigger: '菲倫瓦思貧民區救護之家前與修女艾蓮娜對話，先交付 3 個「瘴石」開啟調查。',
+          steps: [
+            '進屋與病患「盧伯梅爾」及修女「洛蒂」交談打聽異狀。',
+            '等到「夜晚」，趁艾蓮娜不在潛入救護之家地下室，桌上取得「治療紀錄」與「成分不明的口服藥」。',
+            '先回去給盧伯梅爾看過這兩樣證物，接著搭牛車到「關口旅宿之鎮」找醫師「雷德克里夫」（米爾汀宅邸附近），交出「成分不明的口服藥」並睡一天取得檢驗結果。',
+            '回王城貧民區酒館附近，找治療紀錄上提到的「布魯諾」與「賈恩」詢問。',
+            '回去向盧伯梅爾回報全部調查結果，再於夜晚到平民區撞見艾蓮娜密會並將她逮捕。',
+            '【隱藏救人後續】艾蓮娜被關後，立刻回救護之家找修女洛蒂，馬上再去關口花 3,000G 請雷德克里夫醫師回來救治病患！'
+          ],
+          reward: '完整救下救護之家全體病患，並獲得大量金幣與經驗。',
+          warning: '逮捕艾蓮娜後如果不趕快請雷德克里夫醫師回來，拖太久病患會全數死亡！'
+        },
+        {
+          id: 'q-wilhelmina',
+          phase: 'phase1',
+          phaseLabel: '第一階段：梅爾威 ～ 菲倫瓦思（「欺瞞的祝宴」前必解）',
+          name: '陰鬱薔薇園（威廉明娜線 · 限時 3 天找證據）',
+          region: '菲倫瓦思薔薇宮殿',
+          tags: ['urgent', 'secret'],
+          tagLabels: ['限時 3 天', '影響雨果就職'],
+          summary: '完成化裝舞會與公財官辦公室主線後觸發，限時 3 天搜集「收賄事件文件」與「殺人事件報告書」。',
+          trigger: '完成「偽王的計畫（化裝舞會）」與「公財官辦公室潛入」主線後，前往薔薇宮殿威廉明娜房門前找侍從打聽。',
+          steps: [
+            '進入威廉明娜房間透過牆上小孔偷窺隔壁劇情，接下「限時 3 天」搜證委託。',
+            '先去酒館找貝恩德詢問線索（他會提示收賄證據位置並協助善後）。',
+            '前往王城美容院旁的房間搜出第一份證物「收賄事件文件」。',
+            '接著與王子斯芬及派崔克交談，再前往阿洛多房間調查「壁畫後方」，取得第二份證物「殺人事件報告書」。',
+            '兩份證物都拿到後（或擇一），在 3 天內交回給威廉明娜觸發收尾劇情。'
+          ],
+          reward: '攻略薔薇宮殿老闆娘威廉明娜，並解鎖中後期「雨果」出獄後到薔薇園工作的完美就職路線。',
+          warning: '偷窺後 3 天內必須交出證據；建議將「收賄事件文件」先給貝恩德看，逃離時會有隊長接應。'
+        },
+        {
+          id: 'q-bren-camp',
+          phase: 'phase1',
+          phaseLabel: '第一階段：梅爾威 ～ 菲倫瓦思（「欺瞞的祝宴」前必解）',
+          name: '獸人教官布連的執著（鬥士大師技《退魔劍聖斬》）',
+          region: '梅爾威上方帳篷 → 關口老家',
+          tags: ['meister'],
+          tagLabels: ['大師技能'],
+          summary: '在月光花庭園旁帳篷找布連，交 3 把鐵劍、介紹王城弟子並單挑擊飛，推進到他回關口老家領大師技。',
+          trigger: '國境監視營地左方「月光花庭園」找布連私人帳篷（若人不在，去旁邊營地睡到早上再來）。',
+          steps: [
+            '跟布連接取任務，買 3 把最便宜的「鐵劍」交給他。',
+            '前往菲倫瓦思美容院附近找到有幹勁的年輕士兵，介紹他去找布連受訓。',
+            '回帳篷找布連進行切磋單挑：注意目標是把布連「打飛出圓圈外」，不是把他打死。',
+            '跟隨布連處理獨眼巨人襲擊事件，隔天再回去找他，會得知他被解職並返鄉。',
+            '中後期通過「國境關口」後往前走幾步就能抵達布連老家，對話（若沒給就送禮補好感）即可領取《退魔劍聖斬》。'
+          ],
+          reward: '鬥士大師技能《退魔劍聖斬》。',
+          warning: '若在剛進遊戲還沒去王城時就先接這任務，首次進菲倫瓦思會馬上觸發魔物襲擊，建議到王城安頓好再回來解。'
+        },
+
+        // Phase 2
+        {
+          id: 'q-border-smuggle',
+          phase: 'phase2',
+          phaseLabel: '第二階段：關口旅宿之鎮 ～ 巴克巴塔爾 ～ 火山島',
+          name: '偷渡／過關口＆解鎖幻術師＋大師技（禮拜神廟）',
+          region: '關口旅宿之鎮 → 巴克巴塔爾',
+          tags: ['meister'],
+          tagLabels: ['解鎖職＋大師技'],
+          summary: '過關口後前往禮拜神廟找露姿解鎖幻術師，接著爬外側梯子到屋頂找本體直接拿大師技《妖龍幻影》。',
+          trigger: '取得通行證（或坐豪華牛車偷渡）越過國境關口，進入巴克巴塔爾區域後前往「禮拜神廟」。',
+          steps: [
+            '【順解偷渡獎盃技巧】在關口旅宿之鎮睡到早上 → 按一下牛車站牌 → 去旅館下方長椅閉眼一次 → 往橋頭跑搭上豪華黑馬車即可越境（若身上有通行證，上車前先丟地上、跳盃後再撿回）。',
+            '抵達巴克巴塔爾北側的「禮拜神廟」，在一樓與幻影「露姿」交談即可解鎖「幻術師」。',
+            '別急著離開！走出神廟建築外側，找到樓梯／梯子一路爬上神廟二樓屋頂。',
+            '與站在屋頂上的「露姿本體」對話，直接無條件獲得幻術師大師技能《妖龍幻影》。'
+          ],
+          reward: '解鎖「幻術師」職業＋大師技能《妖龍幻影》。',
+          warning: '露姿本體就在神廟屋頂上，沒爬上去很容易以為拿不到大師技。'
+        },
+        {
+          id: 'q-dragonsbreath-tower',
+          phase: 'phase2',
+          phaseLabel: '第二階段：關口旅宿之鎮 ～ 巴克巴塔爾 ～ 火山島',
+          name: '食龍塔討伐黑龍（魔劍士大師技能《狂亂之噬》）',
+          region: '巴克巴塔爾西南方・食龍塔',
+          tags: ['urgent', 'meister'],
+          tagLabels: ['大師技能', '防 BUG 提醒'],
+          summary: '與西格爾特合力在食龍塔頂擊殺黑龍，戰後對話獲得魔劍士核心輸出大師技《狂亂之噬》。',
+          trigger: '前往巴克巴塔爾西南方盡頭的「食龍塔」，爬到塔頂即會遇到西格爾特邀請聯手屠龍。',
+          steps: [
+            '帶滿補品與法師／巫師隨從，沿食龍塔旋轉步道清怪一路往上爬。',
+            '在塔頂與西格爾特會合並討伐巨型黑龍（泡泡龍）；魔劍士善用「防彈神衣」可輕鬆扛住龍息與落雷。',
+            '擊殺黑龍後，立刻在塔頂找西格爾特對話，即可領取大師技能《狂亂之噬》。'
+          ],
+          reward: '魔劍士大師技能《狂亂之噬》＋雙星劍／龍血晶。',
+          warning: '【知名防呆】西格爾特在塔頂戰鬥時很常被龍撞下懸崖摔死！若打完找不到他，請回王城停屍間用龍之鼓動復活他，再去哈波村小屋找他；若對話還沒給技能，隔天送 1–2 次「龍血晶」刷好感就會給。'
+        },
+        {
+          id: 'q-volcano-magick-archer',
+          phase: 'phase2',
+          phaseLabel: '第二階段：關口旅宿之鎮 ～ 巴克巴塔爾 ～ 火山島',
+          name: '隱居的夫婦（德拉布尼爾大石窟 → 魔弓手＋大師技）',
+          region: '火山島營地',
+          tags: ['meister'],
+          tagLabels: ['解鎖職＋大師技'],
+          summary: '穿過大石窟右側出口遇到古斯塔夫，給 3 個藥草並去清風之家（順手拿桌上蜥蜴酒），護送到溫泉找克莉烏娜。',
+          trigger: '從巴克巴塔爾南方穿越「德拉布尼爾大石窟」（怪多建議備妥補品），出右側洞口沿路遇到矮人「古斯塔夫」。',
+          steps: [
+            '與腰痛的古斯塔夫對話，交給他 3 株藥草。',
+            '跟著他前往山坡上的「清風之家」接取後續護送任務（進屋務必順手拿走桌上的 1 瓶「蜥蜴酒」，下一步解復甦者會用到！）。',
+            '一路護送古斯塔夫前往「火山島營地」的溫泉區（路上怪多可直接用魔劍士護盾或把古斯塔夫扛起來跑）。',
+            '抵達溫泉入口時妻子「克莉烏娜」會走出來，對話直接解鎖「魔弓手」；好感足夠當場再送《殉身霸魔弓》（若沒給可隔天補送禮物）。'
+          ],
+          reward: '解鎖「魔弓手」職業＋全遊戲最強清場大師技《殉身霸魔弓》。',
+          warning: '清風之家桌上的蜥蜴酒記得拿！另外護送時別離古斯塔夫太遠以免他被路邊魔物打死。'
+        },
+        {
+          id: 'q-volcano-warfarer',
+          phase: 'phase2',
+          phaseLabel: '第二階段：關口旅宿之鎮 ～ 巴克巴塔爾 ～ 火山島',
+          name: '武藝高強的酒豪（火山島溫泉 → 解鎖復甦者＋大師技）',
+          region: '火山島營地溫泉旁',
+          tags: ['meister'],
+          tagLabels: ['解鎖終極職'],
+          summary: '交給溫泉旁的魯蒙德 3 瓶「蜥蜴酒」，解鎖全武器混搭的終極職業「復甦者」與《快速切換武器》。',
+          trigger: '在火山島營地溫泉入口旁（解完魔弓手就在旁邊）與醉漢「魯蒙德」對話接取。',
+          steps: [
+            '收集 3 瓶「蜥蜴酒」的管道：① 剛才「清風之家」桌上撿 1 瓶；② 巴克巴塔爾牛車與奉炎殿中間叉路火堆旁 NPC 用 2,000G 買 1 瓶；③ 巴克巴塔爾隱藏酒鋪（門口搬麻袋放進圍欄就會被請進去買）或直接拿 1 瓶去關口逸品店複製成 3 瓶！',
+            '把 3 瓶蜥蜴酒一次交給溫泉旁的魯蒙德。',
+            '對話結束直接解鎖終極職業「復甦者（Warfarer）」並同步拿到大師技能《快速切換武器》。'
+          ],
+          reward: '解鎖「復甦者」職業＋大師技能《快速切換武器》（可自由混穿全職業裝備與武器，且打怪同時練全職業等級）。',
+          warning: '復甦者無法裝備其他職業的「大師技能」，但可以混搭其他所有一般技能（如防彈神衣＋魔弓追蹤箭＋盜賊技）。'
+        },
+        {
+          id: 'q-hugo-fate',
+          phase: 'phase2',
+          phaseLabel: '第二階段：關口旅宿之鎮 ～ 巴克巴塔爾 ～ 火山島',
+          name: '赤蛇團與雨果的處世之道（選擇完美就職結局）',
+          region: '巴克巴塔爾監獄 → 古戰場',
+          tags: ['secret'],
+          tagLabels: ['多結局分岐'],
+          summary: '先完成「陰鬱薔薇園」或道具店任務，再告知雨果真相並赴古戰場擊敗首領，就能幫他介紹新工作。',
+          trigger: '巴克巴塔爾牛車站附近聽取襲擊情報，找「里讚德洛」接取赤蛇團支線。',
+          steps: [
+            '在牛車站旁給小孩「湯米」食物 2 次引出「雨果」，沿大道打聽赤蛇團情報並跟蹤雨果剿滅據點，雨果會被關進監獄。',
+            '逛街時班杰明會請你去監獄探口風；隔幾天再抓到另一名赤蛇團員（或聽監獄守衛碎念），得知赤蛇團老大逃往古戰場且其實是殺害雨果父母的仇人。',
+            '去監獄把真相告訴雨果，他會自行逃獄前往「古戰場遺跡」城堡最上方。',
+            '搶先或隨後趕到古戰場最上方（通往史芬克斯盡頭山窟前）擊殺赤蛇團老大，接著對話為雨果介紹新工作（薔薇園或道具店）。'
+          ],
+          reward: '解鎖雨果改過自新的完美結局並獲得謝禮。',
+          warning: '強烈建議先完成王城「陰鬱薔薇園」或巴塔爾道具店任務再來救雨果，否則到了古戰場會沒有工作可推薦而卡住甚至導致他死亡！'
+        },
+
+        // Phase 3
+        {
+          id: 'q-true-ending-trigger',
+          phase: 'phase3',
+          phaseLabel: '第三階段：真結局「無神佑的世界」觸發與避坑檢查表',
+          name: '進入前最後確認：等級 45+、清完支線、雙結局一次拿',
+          region: '決戰前準備',
+          tags: ['urgent'],
+          tagLabels: ['無法回頭'],
+          summary: '一旦進入「無神佑的世界」就無法回原世界，原世界所有支線會直接消失！決戰前先睡一次挖掘場旅館存檔。',
+          trigger: '推進主線至塔羅斯戰後、前往挖掘場與巨龍對峙之前。',
+          steps: [
+            '確認角色等級達 45–50 等以上，身上備齊「萬靈藥」與「龍之鼓動」（新世界不能野外露營回血量上限）。',
+            '把還沒解的支線、12 個大師技能、史芬克斯十題全部清完。',
+            '在挖掘場旅館睡一次建立保險存檔。',
+            '【順拿普通結局獎盃】騎龍時先什麼都不做、落地擊敗巨龍登基看製作名單拿「安寧」獎盃；名單期間不要太早對話，等跳盃後再跟觀察者對話兩次，時間就會倒流回巨龍背上！'
+          ],
+          reward: '一輪同時解鎖普通結局與真結局，且不漏任何原世界支線。',
+          warning: '進入無神佑的世界後若死亡且不用龍之鼓動復活，會退回「最後一次旅館睡覺的天數」重打，請格外小心！'
+        },
+        {
+          id: 'q-true-ending-sword',
+          phase: 'phase3',
+          phaseLabel: '第三階段：真結局「無神佑的世界」觸發與避坑檢查表',
+          name: '真結局觸發方式：在巨龍背上爬到心臟使用「魂魄之劍」',
+          region: '巨龍背上',
+          tags: ['secret'],
+          tagLabels: ['真結局觸發'],
+          summary: '騎在巨龍背上飛翔、聽牠說話時，一路爬到龍的胸口心臟發光處，打開道具欄對自己使用「魂魄之劍」。',
+          trigger: '騎乘巨龍飛往決戰地的過場飛行途中。',
+          steps: [
+            '不要一直抓在龍背不動，趁巨龍講話時往前攀爬移動到胸口心臟位置（會聽到明顯心跳聲與發光）。',
+            '打開道具欄找到主線獲得的「魂魄之劍」，選擇「使用」刺穿自己。',
+            '劇情觸發與巨龍一同沉入大海，醒來後即正式進入真結局世界線「無神佑的世界」。'
+          ],
+          reward: '開啟真結局隱藏地圖（乾涸的海底神殿與大量頂級裝備寶箱）與真結局主線。',
+          warning: '如果手慢沒在飛行結束前刺下去，打完龍後一樣可以在登基王座找觀察者對話兩次回溯到龍背重試。'
+        },
+        {
+          id: 'q-true-ending-evac',
+          phase: 'phase3',
+          phaseLabel: '第三階段：真結局「無神佑的世界」觸發與避坑檢查表',
+          name: '無神佑的世界：塔羅斯重啟、3 道紅光柱與五大聚落全撤離',
+          region: '無神佑的世界',
+          tags: ['urgent'],
+          tagLabels: ['天數上限'],
+          summary: '取回主要隨從 → 觸發塔羅斯重啟 → 清理 3 根紅色能量柱 → 依建議順序撤離五大聚落至海底神殿。',
+          trigger: '進入無神佑的世界後自動展開。',
+          steps: [
+            '先到海底神殿找「拉法茲」取回主要隨從，下樓接任務並回到當初擊敗青銅巨人「塔羅斯」的地點看過場，完成「重新啟動」。',
+            '依序處理地圖上 3 道紅色能量柱的巨型 Boss 戰（清完可阻止紅霧吞噬地圖）。',
+            '五大聚落全救建議撤離順序：挖掘場 → 火山島營地 → 菲倫瓦思 → 聖樹之村 → 巴克巴塔爾（全撤離至海底神殿即跳「好管閒事」獎盃）。',
+            '血量上限不足優先喝「萬靈藥」，盡量不要頻繁在旅館睡覺（休眠總天數有限制）。',
+            '全部救完與清完紅柱後，觸發海底神殿最終光柱通關真結局並繼承等級裝備進入二周目。'
+          ],
+          reward: '真結局通關獎盃「解放」、「救世主」、「好管閒事」，以及龍識者 110 龍血晶兌換頂級單手劍。',
+          warning: '無神佑的世界不能野外露營回血上限，推薦攜帶「魔劍士（防彈神衣）」或「盜賊（無我境界）」大幅降低翻車風險。'
+        }
+      ];
+
+      const VOCATIONS_DATA = [
+        {
+          id: 'voc-spearhand',
+          name: '魔劍士',
+          en: 'Mystic Spearhand',
+          tier: '混合',
+          weapon: '魔雙劍',
+          pawnUsable: false,
+          featured: true,
+          unlock: '完成貝恩德前期主線後回梅爾威觸發「災難降臨」擊退飛龍，立刻找「西格爾特」對話解鎖。',
+          desc: '近戰連擊、念力定身與全隊無敵護盾（防彈神衣）兼具的全能主力，節奏俐落不笨重。',
+          meisters: [
+            { id: 'm-spearhand', name: '狂亂之噬', npc: '西格爾特（食龍塔頂討伐黑龍後對話；或梅爾威直接擊殺飛龍當場給；若失蹤去停屍間復活並隔日送龍血晶）' }
+          ]
+        },
+        {
+          id: 'voc-fighter',
+          name: '戰士',
+          en: 'Fighter',
+          tier: '基本',
+          weapon: '單手劍＋盾',
+          pawnUsable: true,
+          unlock: '初始可選職業。',
+          desc: '前排先鋒，靠舉盾格擋、反擊與嘲諷穩住陣線，極適合當坦型支援隨從。',
+          meisters: [
+            { id: 'm-fighter', name: '狂襲', npc: '梅爾威・倫納特（提升好感度後對話贈送，送簡易露營組等禮物即可快速刷高）' }
+          ]
+        },
+        {
+          id: 'voc-archer',
+          name: '弓箭手',
+          en: 'Archer',
+          tier: '基本',
+          weapon: '弓',
+          pawnUsable: true,
+          unlock: '初始可選職業。',
+          desc: '遠程弱點精準狙擊與對空主力，處理鳥身女妖、獅鷲與弱點部位非常順手。',
+          meisters: [
+            { id: 'm-archer', name: '鬼神箭', npc: '聖樹之村・村長塔埃森（完成菲倫瓦思格林德爾送弓與救妹妹任務後對話）' }
+          ]
+        },
+        {
+          id: 'voc-thief',
+          name: '盜賊',
+          en: 'Thief',
+          tier: '基本',
+          weapon: '雙短劍',
+          pawnUsable: true,
+          unlock: '初始可選職業。',
+          desc: '全遊戲機動性與爆發頂點，可攀爬弱點連斬、偷取道具，搭大師技近乎無敵。',
+          meisters: [
+            { id: 'm-thief-1', name: '絕火超炎刃', npc: '無名村・古舊的領主府邸・弗勞德（主線「騷亂之村」對話取得）' },
+            { id: 'm-thief-2', name: '無我境界', npc: '無名村・府邸右側洞窟跑酷最深處・斯雷爾（必拿自動閃避神技）' }
+          ]
+        },
+        {
+          id: 'voc-mage',
+          name: '法師',
+          en: 'Mage',
+          tier: '基本',
+          weapon: '法杖',
+          pawnUsable: true,
+          unlock: '初始可選職業。',
+          desc: '隊伍不可或缺的奶媽與屬性附魔核心，最推薦給主要隨從常駐擔任。',
+          meisters: [
+            { id: 'm-mage', name: '神之鼓舞', npc: '梅爾威北方「艾妮的家」・艾妮（完成朵莉夏 3 本真品魔導書任務後對話）' }
+          ]
+        },
+        {
+          id: 'voc-warrior',
+          name: '鬥士',
+          en: 'Warrior',
+          tier: '進階',
+          weapon: '雙手劍／大錘',
+          pawnUsable: true,
+          unlock: '完成菲倫瓦思武器店支線「被封閉的鑽研」，取回雙手劍交給職業公會。',
+          desc: '蓄力一擊與硬直破壞力全職業之最，前期攻速較慢，適合中後期或給隨從扛硬直。',
+          meisters: [
+            { id: 'm-warrior', name: '退魔劍聖斬', npc: '布連（梅爾威上方帳篷解完「布連的執著」，過國境關口後到他老家對話）' }
+          ]
+        },
+        {
+          id: 'voc-sorcerer',
+          name: '巫師',
+          en: 'Sorcerer',
+          tier: '進階',
+          weapon: '大法杖',
+          pawnUsable: true,
+          unlock: '完成菲倫瓦思武器店支線「被封閉的鑽研」，取回大杖交給職業公會。',
+          desc: '純毀滅系大型詠唱魔法，一發龍捲風或流星火雨即可改寫大型 Boss 戰局。',
+          meisters: [
+            { id: 'm-sorc-1', name: '龍捲風', npc: '關口旅宿之鎮・米爾汀（穿謁見套裝交 3 本「贗品」魔導書）' },
+            { id: 'm-sorc-2', name: '流星火雨', npc: '梅爾威北方「艾妮的家」・朵莉夏（交 3 本「真品」魔導書，隔天壓制暴走後獲得）' }
+          ]
+        },
+        {
+          id: 'voc-magick-archer',
+          name: '魔弓手',
+          en: 'Magick Archer',
+          tier: '混合',
+          weapon: '魔法弓',
+          pawnUsable: false,
+          unlock: '德拉布尼爾大石窟右側出口給古斯塔夫 3 藥草，護送至火山島溫泉找克莉烏娜解鎖。',
+          desc: '自動鎖定追蹤魔法箭，同時具備遠程轟炸與復活／回復支援，安逸度天花板。',
+          meisters: [
+            { id: 'm-ma', name: '殉身霸魔弓', npc: '火山島營地溫泉・克莉烏娜（解鎖職業時好感足夠直接送，不夠可補送禮）' }
+          ]
+        },
+        {
+          id: 'voc-trickster',
+          name: '幻術師',
+          en: 'Trickster',
+          tier: '混合',
+          weapon: '香爐',
+          pawnUsable: false,
+          unlock: '前往巴克巴塔爾「禮拜神廟」與露姿對話解鎖。',
+          desc: '幾乎不直接造成傷害，靠分身拉仇恨、製造幻牆與強化隨從輸出掌控戰場。',
+          meisters: [
+            { id: 'm-trickster', name: '妖龍幻影', npc: '禮拜神廟二樓屋頂・露姿本體（從神廟外側爬梯子上屋頂對話直接領取）' }
+          ]
+        },
+        {
+          id: 'voc-warfarer',
+          name: '復甦者',
+          en: 'Warfarer',
+          tier: '終極',
+          weapon: '全武器混搭',
+          pawnUsable: false,
+          unlock: '火山島營地溫泉旁找「魯蒙德」，繳交 3 瓶蜥蜴酒解鎖。',
+          desc: '可自由裝備所有職業武器與防具、跨職業混搭技能，還可同時練全職業經驗。',
+          meisters: [
+            { id: 'm-warfarer', name: '快速切換武器', npc: '火山島溫泉旁・魯蒙德（解鎖職業時同步取得；無法裝備其他職業大師技）' }
+          ]
+        }
+      ];
+
+      const SPHINX_DATA = [
+        {
+          id: 'sp-1', shrine: '山岳神殿（前 5 題）', num: 1, name: '慧眼之謎', reward: '龍之鼓動 ×1',
+          ans: '進入山洞後立刻回頭往入口上方看，拿「封印小瓶」交給她。',
+          steps: [
+            '接題後走進史芬克斯身後打開的洞窟。',
+            '進門後「立刻 180 度回頭往門框正上方看」，爬上高台打開寶箱取得「封印小瓶」。',
+            '直接回頭把「封印小瓶」交給史芬克斯即過關（洞窟最深處的寶箱是陷阱別管它）。'
+          ],
+          warning: '封印小瓶後續在「徒勞之謎」或「鑑別之謎」還能拿來把 NPC 裝進瓶子裡帶走，非常實用！'
+        },
+        {
+          id: 'sp-2', shrine: '山岳神殿（前 5 題）', num: 2, name: '瘋狂之謎', reward: '歸途基石 ×1',
+          ans: '把你的主要隨從（或最高好感 NPC）扛上台階放到她面前。',
+          steps: [
+            '直接按抓取把你的「主要隨從」扛起來（最省事，不需特地去抓城裡的戀人）。',
+            '走到史芬克斯面前的石台階上把隨從放下來，再跟她對話回答即過關。'
+          ],
+          warning: '1 名或 3 名隨從都行，但千萬別放錯位置，要明確放在她正前方的圓形台階上。'
+        },
+        {
+          id: 'sp-3', shrine: '山岳神殿（前 5 題）', num: 3, name: '智慧之謎', reward: '異界點數 1,200R',
+          ans: '到異界石雇 Capcom 官方 SphinxParent / SphinxMother / SphinxFather 隨從扛上台階。',
+          steps: [
+            '前往任一異界石（哈波村或王城皆可），選擇「特殊隨從 → 總排名」。',
+            '尋找製作者為 Capcom、名字前綴為 SphinxParent、SphinxMother 或 SphinxFather 的隨從並雇用。',
+            '帶回山岳神殿，把該隨從扛上圓形台階後與史芬克斯對話過關。'
+          ],
+          warning: '務必確認隨從面板底部顯示為 Capcom 官方製作，避免誤雇玩家仿冒的同名隨從。'
+        },
+        {
+          id: 'sp-4', shrine: '山岳神殿（前 5 題）', num: 4, name: '本性之謎', reward: '原樣複製 1 份（推薦歸途基石）',
+          ans: '交出最珍貴的「歸途基石」，她會直接免費複製一顆真品還你！',
+          steps: [
+            '打開道具欄選擇交出「歸途基石」（或是你最缺的稀有真品，例如久遠的龍之鼓動）。',
+            '史芬克斯會打開寶箱，裡面裝著完全一模一樣的「真品」複製件，直接白賺一顆！'
+          ],
+          warning: '千萬別隨便塞個藥草或垃圾道具，這題是全遊戲唯一能免費複製真品歸途基石的機會。'
+        },
+        {
+          id: 'sp-5', shrine: '山岳神殿（前 5 題）', num: 5, name: '回味之謎', reward: '剎那飛石 ×3',
+          ans: '7 天內回第一顆探求之證原地撿「初衷之證」交差；答完立刻爬她背上飛去邊境神殿！',
+          steps: [
+            '接題後開始 7 天倒數，回到你這輪撿到「第一顆探求之證」的原地，地上會出現發光的「初衷之證」。',
+            '撿起初衷之證交給史芬克斯（答完這題，山岳神殿 5 題即全數完成）。',
+            '【關鍵操作】答完後先別急著開箱子！趁她準備起飛時「立刻爬到她背上並抓緊」，她會直接載你飛往邊境神殿！'
+          ],
+          warning: '飛行途中耐力快見底時可站在她背上平緩處回耐；抵達邊境神殿後記得立刻放一顆歸途基石方便後續來回。'
+        },
+        {
+          id: 'sp-6', shrine: '邊境神殿（後 5 題・關口旅宿之鎮西邊）', num: 6, name: '重逢之謎', reward: '100,000 G',
+          ans: '騎在她背上抵達邊境神殿（或自行前往）再次對話即自動完成。',
+          steps: [
+            '隨史芬克斯飛抵邊境神殿（若不慎摔落，可從關口旅宿之鎮往西步行前往）。',
+            '落地後直接與她對話即可自動完成重逢之謎，輕鬆領走 10 萬金幣！'
+          ],
+          warning: '邊境神殿接下來 4 題的出題順序為隨機，請用本攻略上方搜尋或逐題對照。'
+        },
+        {
+          id: 'sp-7', shrine: '邊境神殿（後 5 題・關口旅宿之鎮西邊）', num: 7, name: '決鬥之謎', reward: '大志戒指（經驗加倍）',
+          ans: '戴上兒戲戒指後，別硬砍！直接搬石頭砸倒敵人扛起來丟下懸崖秒殺。',
+          steps: [
+            '強制裝備史芬克斯給的「兒戲戒指」（這會讓你的武器傷害幾乎歸零）。',
+            '開打後別浪費時間揮刀，直接搬起場邊石塊砸倒戰士，或繞背後按抓取把他扛起來。',
+            '一路扛到懸崖邊直接往崖下丟，立刻秒殺過關！'
+          ],
+          warning: '若沒裝「兒戲戒指」會直接判定失敗，開打前務必確認戒指已戴上。'
+        },
+        {
+          id: 'sp-8', shrine: '邊境神殿（後 5 題・關口旅宿之鎮西邊）', num: 8, name: '徒勞之謎', reward: '誓約戒指（好感加倍）',
+          ans: '反過來把巴克巴塔爾的「莫里茨」扛起來用剎那飛石飛回神殿放到壺前面！',
+          steps: [
+            '不要傻傻抱著脆弱的大壺長途跋涉（一碰就碎直接失敗）。',
+            '把大壺原地留在邊境神殿，自己用剎那飛石飛去巴克巴塔爾找到壁畫旁的 NPC「莫里茨」。',
+            '直接把莫里茨扛在肩上（或裝進第一題的封印小瓶），立刻用剎那飛石飛回邊境神殿放在大壺旁邊即完美過關！'
+          ],
+          warning: '出發前務必先在邊境神殿放好歸途基石，才能扛人一鍵飛回來。'
+        },
+        {
+          id: 'sp-9', shrine: '邊境神殿（後 5 題・關口旅宿之鎮西邊）', num: 9, name: '鑑別之謎', reward: '夢想路（法杖）',
+          ans: '看清她要找的是「旦丁（關口酒館旁）」還是「維吉爾（關口南邊出口）」，抓對人飛回來。',
+          steps: [
+            '仔細觀察史芬克斯提示的目標髮型特徵（直髮／捲髮，與你任務欄圖像對照）。',
+            '「旦丁」在關口旅宿之鎮的酒館「酒與錫杖」附近閒晃；「維吉爾」在越過國境關口後的齊柏林旅館／帳篷區附近閒晃。',
+            '確認名字無誤後，直接把目標扛在肩上用剎那飛石飛回邊境神殿放到台階上交差。'
+          ],
+          warning: '兩人是雙胞胎長得幾乎一模一樣，扛人前一定要看清楚頭上名字與髮型！'
+        },
+        {
+          id: 'sp-10', shrine: '邊境神殿（後 5 題・關口旅宿之鎮西邊）', num: 10, name: '追憶之謎', reward: '會心箭 ×1',
+          ans: '搬運與「此前已解題數（不含本題）」相同數量的雕像放上台階。',
+          steps: [
+            '確認到目前為止你總共答對了幾題（直接看上方紫色計數器，或數她身後已開啟的寶箱數＋山岳神殿的 5 題）。',
+            '從場邊搬運對應數量的石雕像，逐一放到史芬克斯正前方的台階上。',
+            '放完後與她對話交卷，即可領取終極秒殺道具「會心箭 ×1」！'
+          ],
+          warning: '這題不列入題數計算！例如前面 9 題全解完才遇到這題，答案就是搬 9 座雕像。'
+        }
+      ];
+
+      const PARTY_ROLES = {
+        '魔劍士': { tank: 3, phys: 4, mag: 3, heal: 2, air: 3, tip: '防彈神衣可扛全隊傷害，輸出與保命極佳。' },
+        '戰士': { tank: 5, phys: 3, mag: 0, heal: 0, air: 1, tip: '最穩前排嘲諷坦，幫後排法師／巫師爭取詠唱時間。' },
+        '弓箭手': { tank: 1, phys: 4, mag: 0, heal: 0, air: 5, tip: '對空專家，專剋鳥身女妖與獅鷲弱點。' },
+        '盜賊': { tank: 2, phys: 5, mag: 0, heal: 0, air: 2, tip: '頂級物理爆發與攀爬拆 Boss 專家。' },
+        '法師': { tank: 0, phys: 0, mag: 2, heal: 5, air: 2, tip: '補血、解異常、屬性附魔與護盾的隊伍命脈。' },
+        '鬥士': { tank: 4, phys: 5, mag: 0, heal: 0, air: 1, tip: '高硬直破壞力，擅長把大型怪打倒地。' },
+        '巫師': { tank: 0, phys: 0, mag: 5, heal: 0, air: 4, tip: '核彈級大型魔法輸出，清大型怪與飛龍極快。' },
+        '魔弓手': { tank: 1, phys: 1, mag: 5, heal: 4, air: 5, tip: '全自動追蹤遠程砲台兼支援回復。' },
+        '幻術師': { tank: 4, phys: 0, mag: 1, heal: 1, air: 1, tip: '極限控場與增傷隨從，需要高輸出隨從配合。' },
+        '復甦者': { tank: 3, phys: 4, mag: 4, heal: 3, air: 4, tip: '萬能混搭，可隨戰況切魔弓／雙劍／魔雙劍。' }
+      };
+
+      const PAWN_ALLOWED = ['戰士', '弓箭手', '盜賊', '法師', '鬥士', '巫師'];
+      const ALL_VOC_NAMES = ['魔劍士', '戰士', '弓箭手', '盜賊', '法師', '鬥士', '巫師', '魔弓手', '幻術師', '復甦者'];
+
+      let state = {
+        activeTab: 'quests',
+        questFilter: 'all',
+        vocFilter: 'all',
+        search: '',
+        expandedQuests: { 'q-melve-dragon': true },
+        expandedSphinx: {},
+        doneQuests: {},
+        unlockedVocs: { 'voc-fighter': true, 'voc-archer': true, 'voc-thief': true, 'voc-mage': true, 'voc-warrior': true },
+        doneMeisters: {},
+        doneSphinx: {},
+        sphinxKilled: false,
+        party: ['魔劍士', '法師', '戰士', '巫師'],
+        tokenCount: 0,
+        firstTokenNote: '',
+        adventureNote: ''
+      };
+
+      let toastTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            state = { ...state, ...p };
+          }
+        } catch (err) {
+          // Ignore storage error
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage error
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+      }
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('.tab-btn, .mnav-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === tabId);
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('active', p.id === 'panel-' + tabId);
+        });
+        saveState();
+      }
+
+      function renderKPIs() {
+        const qDone = QUEST_DATA.filter(q => state.doneQuests[q.id]).length;
+        const vDone = VOCATIONS_DATA.filter(v => state.unlockedVocs[v.id]).length;
+        const allMeisters = VOCATIONS_DATA.flatMap(v => v.meisters);
+        const mDone = allMeisters.filter(m => state.doneMeisters[m.id]).length;
+        const sDone = SPHINX_DATA.filter(s => state.doneSphinx[s.id]).length;
+
+        const totalUnits = QUEST_DATA.length + VOCATIONS_DATA.length + allMeisters.length + SPHINX_DATA.length;
+        const doneUnits = qDone + vDone + mDone + sDone;
+        const pct = totalUnits > 0 ? Math.round((doneUnits / totalUnits) * 100) : 0;
+
+        document.getElementById('kpiQuests').textContent = `${qDone}/${QUEST_DATA.length}`;
+        document.getElementById('kpiVocations').textContent = `${vDone}/${VOCATIONS_DATA.length}`;
+        document.getElementById('kpiMeisters').textContent = `${mDone}/${allMeisters.length}`;
+        document.getElementById('kpiSphinx').textContent = `${sDone}/${SPHINX_DATA.length}`;
+        document.getElementById('overallPct').textContent = `${pct}%`;
+        document.getElementById('overallFill').style.width = `${pct}%`;
+
+        // Sphinx statue counter excludes riddle 10 itself
+        const beforeRecall = SPHINX_DATA.filter(s => s.id !== 'sp-10' && state.doneSphinx[s.id]).length;
+        document.getElementById('sphinxStatueCount').textContent = `${beforeRecall} 座`;
+      }
+
+      function renderQuests() {
+        const wrap = document.getElementById('questsContainer');
+        const q = state.search.trim().toLowerCase();
+
+        const filtered = QUEST_DATA.filter(item => {
+          if (state.questFilter === 'undone' && state.doneQuests[item.id]) return false;
+          if (state.questFilter === 'urgent' && !item.tags.includes('urgent')) return false;
+          if (['phase1', 'phase2', 'phase3'].includes(state.questFilter) && item.phase !== state.questFilter) return false;
+          if (q) {
+            const hay = `${item.name} ${item.region} ${item.summary} ${item.trigger} ${item.steps.join(' ')} ${item.reward} ${item.warning} ${item.tagLabels.join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const toggleAllBtn = document.getElementById('btnToggleAllQuests');
+        if (toggleAllBtn) {
+          const allOpen = filtered.length > 0 && filtered.every(i => state.expandedQuests[i.id]);
+          toggleAllBtn.textContent = allOpen ? '收合全部流程 ▴' : '展開全部流程 ▾';
+        }
+
+        if (filtered.length === 0) {
+          wrap.innerHTML = `<div style="text-align:center; padding:40px 16px; color:var(--text-muted); font-size:13.5px;">目前篩選條件下沒有符合的任務項目。</div>`;
+          return;
+        }
+
+        const groups = {};
+        filtered.forEach(item => {
+          if (!groups[item.phase]) groups[item.phase] = { label: item.phaseLabel, items: [] };
+          groups[item.phase].items.push(item);
+        });
+
+        wrap.innerHTML = Object.keys(groups).map(phaseKey => {
+          const grp = groups[phaseKey];
+          const doneInGrp = grp.items.filter(i => state.doneQuests[i.id]).length;
+          return `
+            <div class="phase-block">
+              <div class="phase-head">
+                <h2 class="phase-title">${esc(grp.label)}</h2>
+                <span class="phase-count">${doneInGrp} / ${grp.items.length} 完成</span>
+              </div>
+              <div class="card-list">
+                ${grp.items.map(item => {
+                  const done = !!state.doneQuests[item.id];
+                  const isOpen = !!state.expandedQuests[item.id];
+                  return `
+                    <article class="quest-card ${done ? 'done' : ''} ${isOpen ? 'expanded' : ''}" data-quest-card="${item.id}">
+                      <div class="quest-top">
+                        <button type="button" class="chk-btn ${done ? 'checked' : ''}" data-toggle-quest="${item.id}" aria-label="標記完成">
+                          ${done ? '✓' : ''}
+                        </button>
+                        <div class="quest-main">
+                          <div class="quest-title-row">
+                            <span class="quest-name">${esc(item.name)}</span>
+                            <span class="tag region">${esc(item.region)}</span>
+                            ${item.tags.map((t, idx) => `<span class="tag ${t}">${esc(item.tagLabels[idx])}</span>`).join('')}
+                          </div>
+                          <p class="quest-summary">${esc(item.summary)}</p>
+                          <button type="button" class="expand-btn" data-expand="${item.id}">${isOpen ? '收合詳細流程 ▴' : '點擊查看詳細步驟流程 ▾'}</button>
+                          <div class="quest-detail ${isOpen ? 'open' : ''}" id="detail-${item.id}">
+                            <div class="walk-block">
+                              <div class="walk-label">接取條件與地點</div>
+                              <div>${esc(item.trigger)}</div>
+                            </div>
+                            <div class="walk-block">
+                              <div class="walk-label">詳細任務流程</div>
+                              <ol class="walk-steps">
+                                ${item.steps.map(st => `<li>${esc(st)}</li>`).join('')}
+                              </ol>
+                            </div>
+                            <div class="walk-block walk-reward">
+                              <strong>關鍵獎勵：</strong>${esc(item.reward)}
+                            </div>
+                            ${item.warning ? `<div class="walk-block walk-warn"><strong>防踩坑提醒：</strong>${esc(item.warning)}</div>` : ''}
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderVocations() {
+        const grid = document.getElementById('vocationGrid');
+        const q = state.search.trim().toLowerCase();
+
+        const list = VOCATIONS_DATA.filter(v => {
+          if (state.vocFilter !== 'all' && v.tier !== state.vocFilter) return false;
+          if (q) {
+            const mText = v.meisters.map(m => `${m.name} ${m.npc}`).join(' ');
+            const hay = `${v.name} ${v.en} ${v.tier} ${v.weapon} ${v.unlock} ${v.desc} ${mText}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (list.length === 0) {
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px; color:var(--text-muted);">沒有符合條件的職業或大師技能。</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(v => {
+          const unlocked = !!state.unlockedVocs[v.id];
+          return `
+            <article class="voc-card ${v.featured ? 'featured' : ''}">
+              <div>
+                <div class="voc-head">
+                  <div>
+                    <h3 class="voc-name">${esc(v.name)}</h3>
+                    <div class="voc-en">${esc(v.en)} · ${esc(v.weapon)}</div>
+                  </div>
+                  <span class="tag ${v.featured ? 'meister' : 'region'}">${esc(v.tier)}</span>
+                </div>
+                <div class="voc-meta">
+                  <span class="tag ${v.pawnUsable ? 'sky' : 'secret'}">${v.pawnUsable ? '覺醒者＆隨從皆可用' : '覺醒者專屬'}</span>
+                  ${v.featured ? '<span class="tag ok">目前主力目標</span>' : ''}
+                </div>
+                <p class="voc-desc" style="margin-top:8px;">${esc(v.desc)}</p>
+                <p class="voc-desc" style="margin-top:6px; color:#DDD2BE;"><strong>解鎖方式：</strong>${esc(v.unlock)}</p>
+              </div>
+
+              <div class="meister-box">
+                ${v.meisters.map(m => {
+                  const mDone = !!state.doneMeisters[m.id];
+                  return `
+                    <div class="meister-row">
+                      <button type="button" class="chk-btn ${mDone ? 'checked' : ''}" data-toggle-meister="${m.id}" aria-label="大師技能已完成">
+                        ${mDone ? '✓' : ''}
+                      </button>
+                      <div class="meister-info">
+                        <strong>大師技《${esc(m.name)}》</strong><br />
+                        ${esc(m.npc)}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="voc-foot">
+                <span style="font-size:11.5px; color:var(--text-muted);">點擊右側記錄轉職狀態</span>
+                <button type="button" class="toggle-pill ${unlocked ? 'active' : ''}" data-toggle-voc="${v.id}">
+                  ${unlocked ? '✓ 已解鎖職業' : '標記已解鎖'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderSphinx() {
+        const wrap = document.getElementById('sphinxContainer');
+        const q = state.search.trim().toLowerCase();
+
+        const list = SPHINX_DATA.filter(s => {
+          if (!q) return true;
+          return `${s.name} ${s.shrine} ${s.reward} ${s.ans}`.toLowerCase().includes(q);
+        });
+
+        const groups = {};
+        list.forEach(s => {
+          if (!groups[s.shrine]) groups[s.shrine] = [];
+          groups[s.shrine].push(s);
+        });
+
+        let html = Object.keys(groups).map(shrine => `
+          <div class="phase-block">
+            <div class="phase-head">
+              <h2 class="phase-title">${esc(shrine)}</h2>
+              <span class="phase-count">${groups[shrine].filter(x => state.doneSphinx[x.id]).length} / ${groups[shrine].length}</span>
+            </div>
+            <div class="card-list">
+              ${groups[shrine].map(s => {
+                const done = !!state.doneSphinx[s.id];
+                const isOpen = !!state.expandedSphinx[s.id];
+                return `
+                  <article class="quest-card ${done ? 'done' : ''} ${isOpen ? 'expanded' : ''}" data-sphinx-card="${s.id}">
+                    <div class="quest-top">
+                      <button type="button" class="chk-btn ${done ? 'checked' : ''}" data-toggle-sphinx="${s.id}" aria-label="謎題已完成">
+                        ${done ? '✓' : ''}
+                      </button>
+                      <div class="quest-main">
+                        <div class="quest-title-row">
+                          <span class="quest-name">第 ${s.num} 題・${esc(s.name)}</span>
+                          <span class="tag meister">獎勵：${esc(s.reward)}</span>
+                        </div>
+                        <p class="quest-summary">${esc(s.ans)}</p>
+                        <button type="button" class="expand-btn" data-expand-sphinx="${s.id}">${isOpen ? '收合解法步驟 ▴' : '點擊查看詳細解法步驟 ▾'}</button>
+                        <div class="quest-detail ${isOpen ? 'open' : ''}">
+                          <div class="walk-block">
+                            <div class="walk-label">實戰解法步驟</div>
+                            <ol class="walk-steps">
+                              ${s.steps.map(st => `<li>${esc(st)}</li>`).join('')}
+                            </ol>
+                          </div>
+                          ${s.warning ? `<div class="walk-block walk-warn"><strong>注意事項：</strong>${esc(s.warning)}</div>` : ''}
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+
+        // Final Kill Card
+        html += `
+          <div class="phase-block">
+            <div class="phase-head">
+              <h2 class="phase-title">最終收尾：擊殺史芬克斯拿最大寶箱</h2>
+            </div>
+            <article class="quest-card ${state.sphinxKilled ? 'done' : ''}">
+              <div class="quest-top">
+                <button type="button" class="chk-btn ${state.sphinxKilled ? 'checked' : ''}" id="btnToggleSphinxKill" aria-label="已擊殺史芬克斯">
+                  ${state.sphinxKilled ? '✓' : ''}
+                </button>
+                <div class="quest-main">
+                  <div class="quest-title-row">
+                    <span class="quest-name">領取「久遠的龍之鼓動」（全村範圍復活神器）</span>
+                    <span class="tag urgent">不可射頭部！</span>
+                  </div>
+                  <p class="quest-summary">答完第 10 題準備飛走前，切弓箭手／復甦者跑到她身後，用剛拿到的「會心箭」瞄準她的「動物下半身／翅膀」一箭秒殺（射中人臉會判定無效並直接飛走），即可拿到大寶箱鑰匙。</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+
+        wrap.innerHTML = html;
+      }
+
+      function renderParty() {
+        const grid = document.getElementById('partyGrid');
+        const labels = ['覺醒者（你）', '主要隨從', '支援隨從 1', '支援隨從 2'];
+
+        grid.innerHTML = state.party.map((voc, idx) => {
+          const opts = idx === 0 ? ALL_VOC_NAMES : PAWN_ALLOWED;
+          const info = PARTY_ROLES[voc] || PARTY_ROLES['戰士'];
+          return `
+            <div class="party-slot ${idx === 0 ? 'arisen' : ''}">
+              <div class="slot-role">${labels[idx]}</div>
+              <select class="slot-select" data-party-slot="${idx}">
+                ${opts.map(o => `<option value="${o}" ${o === voc ? 'selected' : ''}>${o}</option>`).join('')}
+              </select>
+              <div class="slot-note">${esc(info.tip)}</div>
+            </div>
+          `;
+        }).join('');
+
+        // Calculate synergy
+        const totals = { tank: 0, phys: 0, mag: 0, heal: 0, air: 0 };
+        state.party.forEach(v => {
+          const r = PARTY_ROLES[v];
+          if (!r) return;
+          totals.tank += r.tank;
+          totals.phys += r.phys;
+          totals.mag += r.mag;
+          totals.heal += r.heal;
+          totals.air += r.air;
+        });
+
+        const metrics = [
+          { key: 'tank', label: '前排抗壓', max: 10 },
+          { key: 'phys', label: '物理輸出', max: 12 },
+          { key: 'mag', label: '魔法爆發', max: 10 },
+          { key: 'heal', label: '治療輔助', max: 8 },
+          { key: 'air', label: '對空打點', max: 10 }
+        ];
+
+        const warnings = [];
+        if (totals.heal < 3) warnings.push('缺少治療與解異常來源，建議至少配置 1 名法師隨從。');
+        if (totals.mag < 3) warnings.push('魔法傷害偏低，遇到物免史萊姆或幽靈會較吃力，可帶法師附魔或巫師。');
+        if (totals.air < 4) warnings.push('對空火力稍弱，遇鳥身女妖或獅鷲時建議補弓箭手或巫師。');
+        if (totals.tank < 4) warnings.push('前排承傷偏脆，建議配戰士／鬥士吸怪，或由魔劍士常駐「防彈神衣」。');
+
+        const panel = document.getElementById('synergyPanel');
+        panel.innerHTML = `
+          <h3 style="font-family:var(--font-serif); margin:0 0 12px; font-size:16px; color:var(--gold-bright);">隊伍戰力覆蓋分析</h3>
+          ${metrics.map(m => {
+            const pct = Math.min(100, Math.round((totals[m.key] / m.max) * 100));
+            return `
+              <div class="meter-row">
+                <span class="meter-label">${m.label}</span>
+                <div class="meter-track"><div class="meter-fill" style="width:${pct}%"></div></div>
+                <span class="meter-score">${pct}%</span>
+              </div>
+            `;
+          }).join('')}
+          <div style="margin-top:12px; padding-top:10px; border-top:1px solid rgba(209,175,110,0.16); font-size:12.5px; color:${warnings.length ? '#F5C487' : '#8DE0B4'}; line-height:1.6;">
+            ${warnings.length ? warnings.map(w => `• ${esc(w)}`).join('<br />') : '✓ 攻守、魔物傷害、治療與對空配置非常均衡，推圖與打龍都能穩定應對！'}
+          </div>
+        `;
+      }
+
+      function renderNotes() {
+        document.getElementById('tokenCountDisplay').textContent = state.tokenCount;
+        const pct = Math.min(100, Math.round((state.tokenCount / 80) * 100));
+        document.getElementById('tokenBarFill').style.width = `${pct}%`;
+
+        let mText = '距離 15 顆「昂然戒指」還差 ' + Math.max(0, 15 - state.tokenCount) + ' 顆';
+        if (state.tokenCount >= 80) {
+          mText = '✓ 已達 80 顆「收藏家」獎盃門檻！';
+        } else if (state.tokenCount >= 15) {
+          mText = `✓ 已拿昂然戒指｜距離 80 顆收藏家還差 ${80 - state.tokenCount} 顆`;
+        }
+        document.getElementById('tokenMilestoneText').textContent = mText;
+        document.getElementById('firstTokenNote').value = state.firstTokenNote || '';
+        document.getElementById('adventureNote').value = state.adventureNote || '';
+      }
+
+      function renderAll() {
+        switchTab(state.activeTab);
+        renderKPIs();
+        renderQuests();
+        renderVocations();
+        renderSphinx();
+        renderParty();
+        renderNotes();
+      }
+
+      function bindEvents() {
+        // Tab navigation (desktop + mobile + KPI cards)
+        document.getElementById('desktopTabs').addEventListener('click', e => {
+          const b = e.target.closest('[data-tab]');
+          if (b) switchTab(b.dataset.tab);
+        });
+        document.getElementById('mobileNav').addEventListener('click', e => {
+          const b = e.target.closest('[data-tab]');
+          if (b) switchTab(b.dataset.tab);
+        });
+        document.querySelectorAll('[data-jump-tab]').forEach(card => {
+          card.addEventListener('click', () => switchTab(card.dataset.jumpTab));
+        });
+
+        // Search
+        const searchInput = document.getElementById('globalSearch');
+        const clearBtn = document.getElementById('btnClearSearch');
+        searchInput.addEventListener('input', () => {
+          state.search = searchInput.value;
+          clearBtn.classList.toggle('show', state.search.length > 0);
+          renderQuests();
+          renderVocations();
+          renderSphinx();
+        });
+        clearBtn.addEventListener('click', () => {
+          state.search = '';
+          searchInput.value = '';
+          clearBtn.classList.remove('show');
+          renderQuests();
+          renderVocations();
+          renderSphinx();
+        });
+
+        // Quest filters & toggles
+        document.getElementById('questFilterRow').addEventListener('click', e => {
+          const p = e.target.closest('[data-qfilter]');
+          if (!p) return;
+          state.questFilter = p.dataset.qfilter;
+          document.querySelectorAll('#questFilterRow .pill').forEach(el => el.classList.toggle('active', el === p));
+          renderQuests();
+        });
+
+        document.getElementById('btnToggleAllQuests').addEventListener('click', () => {
+          const allOpen = QUEST_DATA.every(i => state.expandedQuests[i.id]);
+          QUEST_DATA.forEach(i => { state.expandedQuests[i.id] = !allOpen; });
+          renderQuests();
+        });
+
+        document.getElementById('questsContainer').addEventListener('click', e => {
+          const chk = e.target.closest('[data-toggle-quest]');
+          if (chk) {
+            e.stopPropagation();
+            const id = chk.dataset.toggleQuest;
+            state.doneQuests[id] = !state.doneQuests[id];
+            saveState();
+            renderKPIs();
+            renderQuests();
+            return;
+          }
+          const card = e.target.closest('[data-quest-card]');
+          if (card) {
+            const id = card.dataset.questCard;
+            state.expandedQuests[id] = !state.expandedQuests[id];
+            renderQuests();
+          }
+        });
+
+        // Vocation filters & toggles
+        document.getElementById('vocFilterRow').addEventListener('click', e => {
+          const p = e.target.closest('[data-vfilter]');
+          if (!p) return;
+          state.vocFilter = p.dataset.vfilter;
+          document.querySelectorAll('#vocFilterRow .pill').forEach(el => el.classList.toggle('active', el === p));
+          renderVocations();
+        });
+
+        document.getElementById('vocationGrid').addEventListener('click', e => {
+          const vBtn = e.target.closest('[data-toggle-voc]');
+          if (vBtn) {
+            const id = vBtn.dataset.toggleVoc;
+            state.unlockedVocs[id] = !state.unlockedVocs[id];
+            saveState();
+            renderKPIs();
+            renderVocations();
+            return;
+          }
+          const mBtn = e.target.closest('[data-toggle-meister]');
+          if (mBtn) {
+            const id = mBtn.dataset.toggleMeister;
+            state.doneMeisters[id] = !state.doneMeisters[id];
+            saveState();
+            renderKPIs();
+            renderVocations();
+          }
+        });
+
+        // Sphinx toggles
+        document.getElementById('sphinxContainer').addEventListener('click', e => {
+          const sBtn = e.target.closest('[data-toggle-sphinx]');
+          if (sBtn) {
+            e.stopPropagation();
+            const id = sBtn.dataset.toggleSphinx;
+            state.doneSphinx[id] = !state.doneSphinx[id];
+            saveState();
+            renderKPIs();
+            renderSphinx();
+            return;
+          }
+          if (e.target.closest('#btnToggleSphinxKill')) {
+            state.sphinxKilled = !state.sphinxKilled;
+            saveState();
+            renderSphinx();
+            return;
+          }
+          const sCard = e.target.closest('[data-sphinx-card]');
+          if (sCard) {
+            const id = sCard.dataset.sphinxCard;
+            state.expandedSphinx[id] = !state.expandedSphinx[id];
+            renderSphinx();
+          }
+        });
+
+        // Party builder
+        document.getElementById('partyGrid').addEventListener('change', e => {
+          const sel = e.target.closest('[data-party-slot]');
+          if (!sel) return;
+          const idx = Number(sel.dataset.partySlot);
+          state.party[idx] = sel.value;
+          saveState();
+          renderParty();
+        });
+
+        // Seeker's Token counter & Notes
+        function adjustTokens(delta) {
+          state.tokenCount = Math.max(0, Math.min(240, state.tokenCount + delta));
+          saveState();
+          renderNotes();
+        }
+        document.getElementById('btnTokenMinus5').addEventListener('click', () => adjustTokens(-5));
+        document.getElementById('btnTokenMinus1').addEventListener('click', () => adjustTokens(-1));
+        document.getElementById('btnTokenPlus1').addEventListener('click', () => adjustTokens(1));
+        document.getElementById('btnTokenPlus5').addEventListener('click', () => adjustTokens(5));
+
+        document.getElementById('firstTokenNote').addEventListener('input', e => {
+          state.firstTokenNote = e.target.value;
+          saveState();
+        });
+
+        document.getElementById('adventureNote').addEventListener('input', e => {
+          state.adventureNote = e.target.value;
+          saveState();
+        });
+
+        // Export / Import / Reset
+        document.getElementById('btnExport').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `dd2-guide-progress-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('已匯出攻略進度備份');
+        });
+
+        document.getElementById('btnImport').addEventListener('click', () => {
+          document.getElementById('importInput').click();
+        });
+
+        document.getElementById('importInput').addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              state = { ...state, ...parsed };
+              saveState();
+              renderAll();
+              showToast('已還原攻略進度');
+            } catch (err) {
+              showToast('匯入失敗：檔案格式錯誤');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('btnAskReset').addEventListener('click', () => {
+          document.getElementById('resetConfirm').classList.add('open');
+        });
+        document.getElementById('btnCancelReset').addEventListener('click', () => {
+          document.getElementById('resetConfirm').classList.remove('open');
+        });
+        document.getElementById('btnConfirmReset').addEventListener('click', () => {
+          state.doneQuests = {};
+          state.unlockedVocs = { 'voc-fighter': true, 'voc-archer': true, 'voc-thief': true, 'voc-mage': true };
+          state.doneMeisters = {};
+          state.doneSphinx = {};
+          state.sphinxKilled = false;
+          state.tokenCount = 0;
+          state.firstTokenNote = '';
+          state.adventureNote = '';
+          saveState();
+          document.getElementById('resetConfirm').classList.remove('open');
+          renderAll();
+          showToast('已重設所有攻略進度');
+        });
+      }
+
+      loadState();
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
